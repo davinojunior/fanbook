@@ -1,9 +1,11 @@
+import os
 from flask import Flask, render_template, request, jsonify
 from pymongo import MongoClient
 
-client = MongoClient('mongodb+srv://davino:davino@cluster0.tdkcdhp.mongodb.net/?appName=Cluster0')
-db = client.dbdavino
+MONGO_URI = os.getenv('MONGO_URI', 'mongodb+srv://davino:davino@cluster0.tdkcdhp.mongodb.net/?appName=Cluster0')
+client = MongoClient(MONGO_URI)
 
+db = client.dbdavino
 app = Flask(__name__)
 
 @app.route('/')
